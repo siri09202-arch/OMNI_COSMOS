@@ -115,7 +115,7 @@ app.get('/', (c) => {
                 <span>時間加速 (Time Scale)</span>
                 <span id="speed-val">1.0x</span>
             </div>
-            <input type="range" id="speed-slider" min="0" max="100" step="0.1" value="1" class="w-full h-1 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-indigo-500 pointer-events-auto">
+            <input type="range" id="speed-slider" min="0" max="100" step="0.1" value="10" class="w-full h-1 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-indigo-500 pointer-events-auto">
         </div>
     </div>
 
@@ -599,11 +599,14 @@ app.get('/', (c) => {
             createMassiveAsteroidBelt();
             switchCategory('solar');
             setupControls();
+            // 0〜100 → 0.0x〜10.0x (step 0.1x)
             document.getElementById('speed-slider').oninput = function(e) {
-                const val = parseFloat(e.target.value);
-                simulationSpeed = val * 0.01;
+                const val = parseFloat(e.target.value) * 0.1;  // 0〜10.0
+                simulationSpeed = val * 0.01;                   // 内部速度係数
                 document.getElementById('speed-val').innerText = val.toFixed(1) + 'x';
             };
+            // 初期値を 1.0x に表示
+            simulationSpeed = 10 * 0.1 * 0.01;
             animate();
         }
 
@@ -988,9 +991,10 @@ app.get('/', (c) => {
                 if ((p.type === 'solar' || p.type === 'dwarf' || p.type === 'asteroid' || p.type === 'tno') && p.data.dist > 0) {
                     p.angle += p.data.speed * ts;
                     p.mesh.position.set(Math.cos(p.angle)*p.data.dist, 0, Math.sin(p.angle)*p.data.dist);
-                } else if (p.type === 'comet') {
+                } else if (p.type === 'comet' || p.type === 'periodic_comet' || p.type === 'aperiodic_comet') {
                     const a = p.data.a, e = p.data.e, b = a * Math.sqrt(1 - e * e);
                     const r = a * (1 - e * Math.cos(p.angle));
+                    // ケプラーの第二法則: 近日点で速く、遠日点で遅く
                     p.angle += p.data.speed * Math.pow(a / r, 1.5) * ts;
                     p.mesh.position.set(a * Math.cos(p.angle) - a * e, 0, b * Math.sin(p.angle));
                 } else if (p.type === 'satellite') {
