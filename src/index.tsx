@@ -26,7 +26,7 @@ app.get('/', (c) => {
 
         #restore-panel-btn { position: absolute; bottom: 30px; right: 30px; background: rgba(99, 102, 241, 0.9); color: white; padding: 10px 20px; border-radius: 30px; cursor: pointer; font-size: 12px; font-weight: bold; display: none; border: none; box-shadow: 0 4px 15px rgba(0,0,0,0.5); pointer-events: auto; }
 
-        #info-panel { top: 150px; right: 30px; background: rgba(0, 10, 30, 0.95); padding: 25px; border-radius: 12px; border-left: 4px solid #6366f1; width: 340px; display: none; backdrop-filter: blur(20px); z-index: 100; border-top: 1px solid rgba(255,255,255,0.1); }
+        #info-panel { top: 150px; left: 30px; background: rgba(0, 10, 30, 0.95); padding: 25px; border-radius: 12px; border-left: 4px solid #6366f1; width: 340px; display: none; backdrop-filter: blur(20px); z-index: 100; border-top: 1px solid rgba(255,255,255,0.1); }
 
         button.celestial-btn { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.15); color: #ccc; padding: 4px 8px; border-radius: 4px; cursor: pointer; transition: 0.2s; font-size: 9px; font-weight: 600; text-transform: uppercase; pointer-events: auto; white-space: nowrap; }
         button.celestial-btn:hover, button.celestial-btn.active { background: rgba(99, 102, 241, 0.4); color: white; border-color: rgba(99, 102, 241, 0.6); }
@@ -48,7 +48,7 @@ app.get('/', (c) => {
         @media (max-width: 640px) {
             .view-switcher { justify-content: flex-start; max-width: 100%; top: 80px; left: 15px; right: 15px; }
             .control-panel { width: calc(100% - 60px); left: 30px; bottom: 20px; }
-            #info-panel { width: calc(100% - 60px); left: 30px; top: auto; bottom: 200px; }
+            #info-panel { width: calc(100% - 60px); left: 30px; right: auto; top: auto; bottom: 200px; }
             #ui-top-left h1 { font-size: 1.5rem; }
         }
     </style>
